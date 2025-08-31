@@ -1,0 +1,63 @@
+<!-- quiz.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #fff3e0;
+      padding: 20px;
+    }
+
+    .quiz {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="quiz">
+    <h2>Quiz: Capital of France</h2>
+    <p id="question">What is the capital of France?</p>
+    <button onclick="checkAnswer('Paris')">Paris</button>
+    <button onclick="checkAnswer('Rome')">Rome</button>
+    <button onclick="checkAnswer('Madrid')">Madrid</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function checkAnswer(answer) {
+      const result = document.getElementById('result');
+      if (answer === 'Paris') {
+        result.textContent = '✅ Correct!';
+        result.style.color = 'green';
+      } else {
+        result.textContent = '❌ Incorrect!';
+        result.style.color = 'red';
+      }
+    }
+  </script>
+</body>
+</html>
